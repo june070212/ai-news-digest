@@ -13,8 +13,8 @@ so the digest is **prerendered at build time**:
 1. `scripts/build-digest.mjs` fetches every feed, parses RSS 2.0 and Atom,
    de-duplicates across sources, scores each story, and writes
    `assets/data.json`.
-2. The GitHub Actions workflow runs that script, then publishes the repo root
-   via the official Pages actions.
+2. The GitHub Actions workflow runs that script, then publishes the static site
+   files via the official Pages actions.
 3. `assets/main.js` loads the JSON and renders the page — filtering, search, and
    sorting all happen client-side.
 
