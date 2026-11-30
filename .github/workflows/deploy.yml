@@ -1,7 +1,7 @@
 name: Build digest and deploy to GitHub Pages
 
 # Fetches the RSS feeds, prerenders assets/data.json, and publishes the
-# repository root using the official GitHub Pages Actions flow.
+# static site files using the official GitHub Pages Actions flow.
 # Set Settings → Pages → Source to "GitHub Actions".
 
 on:
@@ -67,12 +67,14 @@ jobs:
           '
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Prepare site artifact
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          cp -R index.html about.html 404.html .nojekyll assets "$RUNNER_TEMP/site/"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Publish the whole repo root. All links are relative, so no base
-          # path rewriting is needed.
-          path: '.'
+          path: ${{ runner.temp }}/site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
